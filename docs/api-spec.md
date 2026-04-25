@@ -31,7 +31,7 @@ The API is the contract between frontend and backend.
 ## Base URL
 
 ```txt
-/api/v1
+/api
 ```
 
 ## Content Type
@@ -675,12 +675,13 @@ Examples:
 
 # Versioning Strategy
 
-Use `/api/v1` for MVP.
+Start with `/api` during the current foundation phase.
 
 If breaking changes are introduced later:
 
-* create `/api/v2`
-* maintain migration path where practical
+* introduce `/api/v1`
+* add newer versions only when needed
+* maintain a migration path where practical
 
 ---
 

@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{205A186F-057B-484C-8CFE-2892C637689B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JiuJitsuAcademyMembershipApp.Api", "src\Api\JiuJitsuAcademyMembershipApp.Api.csproj", "{D8E97FD1-7FA9-4A49-B920-007467701580}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JiuJitsuAcademyMembershipApp.Application", "src\Application\JiuJitsuAcademyMembershipApp.Application.csproj", "{D183548F-61B8-4876-905F-B9242B77AE97}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JiuJitsuAcademyMembershipApp.Domain", "src\Domain\JiuJitsuAcademyMembershipApp.Domain.csproj", "{D52CFD3C-C38D-410A-925B-C89F009FCB31}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JiuJitsuAcademyMembershipApp.Infrastructure", "src\Infrastructure\JiuJitsuAcademyMembershipApp.Infrastructure.csproj", "{BBC75194-F4CD-4C0D-9450-C31D449CFEF1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{13D2EC85-7888-4A9C-AFDF-31340F95F740}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JiuJitsuAcademyMembershipApp.UnitTests", "tests\UnitTests\JiuJitsuAcademyMembershipApp.UnitTests.csproj", "{DC9FF545-3379-4024-9272-44184E9788EA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "JiuJitsuAcademyMembershipApp.IntegrationTests", "tests\IntegrationTests\JiuJitsuAcademyMembershipApp.IntegrationTests.csproj", "{A70F63E0-F3C5-4DAE-AC95-74EDC8929AB5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D8E97FD1-7FA9-4A49-B920-007467701580}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8E97FD1-7FA9-4A49-B920-007467701580}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8E97FD1-7FA9-4A49-B920-007467701580}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8E97FD1-7FA9-4A49-B920-007467701580}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D183548F-61B8-4876-905F-B9242B77AE97}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D183548F-61B8-4876-905F-B9242B77AE97}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D183548F-61B8-4876-905F-B9242B77AE97}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D183548F-61B8-4876-905F-B9242B77AE97}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D52CFD3C-C38D-410A-925B-C89F009FCB31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D52CFD3C-C38D-410A-925B-C89F009FCB31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D52CFD3C-C38D-410A-925B-C89F009FCB31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D52CFD3C-C38D-410A-925B-C89F009FCB31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BBC75194-F4CD-4C0D-9450-C31D449CFEF1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BBC75194-F4CD-4C0D-9450-C31D449CFEF1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BBC75194-F4CD-4C0D-9450-C31D449CFEF1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BBC75194-F4CD-4C0D-9450-C31D449CFEF1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC9FF545-3379-4024-9272-44184E9788EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC9FF545-3379-4024-9272-44184E9788EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC9FF545-3379-4024-9272-44184E9788EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC9FF545-3379-4024-9272-44184E9788EA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A70F63E0-F3C5-4DAE-AC95-74EDC8929AB5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A70F63E0-F3C5-4DAE-AC95-74EDC8929AB5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A70F63E0-F3C5-4DAE-AC95-74EDC8929AB5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A70F63E0-F3C5-4DAE-AC95-74EDC8929AB5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D8E97FD1-7FA9-4A49-B920-007467701580} = {205A186F-057B-484C-8CFE-2892C637689B}
+		{D183548F-61B8-4876-905F-B9242B77AE97} = {205A186F-057B-484C-8CFE-2892C637689B}
+		{D52CFD3C-C38D-410A-925B-C89F009FCB31} = {205A186F-057B-484C-8CFE-2892C637689B}
+		{BBC75194-F4CD-4C0D-9450-C31D449CFEF1} = {205A186F-057B-484C-8CFE-2892C637689B}
+		{DC9FF545-3379-4024-9272-44184E9788EA} = {13D2EC85-7888-4A9C-AFDF-31340F95F740}
+		{A70F63E0-F3C5-4DAE-AC95-74EDC8929AB5} = {13D2EC85-7888-4A9C-AFDF-31340F95F740}
+	EndGlobalSection
+EndGlobal

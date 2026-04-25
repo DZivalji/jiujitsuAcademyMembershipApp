@@ -55,28 +55,53 @@ Backend/
     Middleware/
     Filters/
     Extensions/
+    Responses/
+    Errors/
 
   Application/
-    DTOs/
-    Services/
-    Interfaces/
-    Validators/
-    Mappings/
-    Features/
+    Members/
+      Commands/
+      Queries/
+      DTOs/
+      Validators/
+    Memberships/
+      Commands/
+      Queries/
+      DTOs/
+      Validators/
+    Attendance/
+      Commands/
+      Queries/
+      DTOs/
+      Validators/
+    Sessions/
+      Commands/
+      Queries/
+      DTOs/
+      Validators/
+    Dashboard/
+      Commands/
+      Queries/
+      DTOs/
+      Validators/
+    Common/
 
   Domain/
     Entities/
     Enums/
-    Constants/
     Exceptions/
+    ValueObjects/
+    Common/
 
   Infrastructure/
-    Data/
+    Persistence/
+      AppDbContext.cs
+      Configurations/
+      Migrations/
     Repositories/
-    Migrations/
-    Configurations/
     Identity/
-    Logging/
+    Services/
+    Configurations/
 
   Tests/
     UnitTests/
@@ -106,6 +131,7 @@ Controllers must be thin and only coordinate requests.
 * Never contain business rules.
 * Never query DbContext directly.
 * Keep endpoints RESTful and predictable.
+* Use shared response/error contracts when returning standardized payloads.
 
 ---
 
@@ -120,6 +146,9 @@ Services contain business logic.
 * Throw domain-specific exceptions when needed.
 * Be unit testable.
 * Depend on interfaces.
+
+Feature code should be organized by business area first.
+Avoid growing new root technical folders in `Application/` when a feature folder is a better fit.
 
 ---
 
@@ -178,6 +207,7 @@ Use DTOs for all API contracts.
 * Never expose internal entities.
 * Version DTOs if breaking API changes occur.
 * Keep DTOs focused on use case.
+* Place DTOs inside their feature folder when possible.
 
 ---
 
@@ -241,6 +271,9 @@ Examples:
 * GET /api/reports/attendance
 
 Use pagination, filtering, sorting for list endpoints.
+
+API versioning can be introduced later when needed.
+Do not add version segments until the project has a real need for them.
 
 ---
 

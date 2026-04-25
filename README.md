@@ -1,0 +1,84 @@
+# Jiu Jitsu Academy Membership App
+
+Membership management system for a Jiu Jitsu academy.
+
+The product is planned to support:
+
+* admin member management
+* membership tracking
+* PIN-based training check-in
+* attendance tracking
+* admin dashboard and reporting
+
+Current repository status:
+
+* Phase 1 planning documents are in place
+* Phase 2 foundation work has started with repo conventions and planning
+* frontend and backend implementation scaffolding is still to be added
+
+---
+
+## Repository Structure
+
+```txt
+/
+  backend/
+  frontend/
+  testing/
+  docs/
+  README.md
+  .gitignore
+  .editorconfig
+  agents.md
+```
+
+Folder responsibilities:
+
+* `backend/` contains the ASP.NET Core API, domain, infrastructure, and backend tests
+* `frontend/` contains the Next.js application, UI code, and frontend tests
+* `testing/` contains cross-project testing guidance and any future shared test assets
+* `docs/` contains planning, architecture, API, business-rule, and delivery documentation
+
+---
+
+## Key Documents
+
+* [Project Plan](docs/plan.md)
+* [Phase 2 Plan](docs/phase-2-plan.md)
+* [MVP Scope](docs/mvp-scope.md)
+* [Architecture](docs/architecture.md)
+* [Business Rules](docs/business-rules.md)
+* [API Spec](docs/api-spec.md)
+* [Testing Strategy](docs/testing.md)
+* [Development Conventions](docs/development-conventions.md)
+
+---
+
+## Delivery Phases
+
+* Phase 1: planning and foundation definition
+* Phase 2: project setup and technical foundation
+* Phase 3: members and memberships core
+* Phase 4: sessions and PIN check-in
+* Phase 5: dashboard and reporting
+* Phase 6: quality hardening and release readiness
+
+---
+
+## Development Notes
+
+Implementation conventions are documented in [docs/development-conventions.md](docs/development-conventions.md).
+
+Current backend start command:
+
+```powershell
+dotnet run --project backend\src\Api\JiuJitsuAcademyMembershipApp.Api.csproj
+```
+
+Useful local backend URLs:
+
+* `http://localhost:5044/`
+* `http://localhost:5044/api/health`
+* `https://localhost:7133/api/health`
+
+The root URL redirects to the health endpoint in the current scaffold so local startup gives immediate feedback that the API is running.

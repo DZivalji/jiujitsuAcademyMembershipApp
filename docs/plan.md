@@ -414,6 +414,10 @@ It is complete when implementation can begin with clear direction and fewer unkn
 
 Implementation begins here.
 
+Detailed execution plan:
+
+* See `docs/phase-2-plan.md`
+
 Goals:
 
 * initialize frontend and backend projects

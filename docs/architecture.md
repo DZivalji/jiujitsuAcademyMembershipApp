@@ -182,26 +182,53 @@ backend/
       Middleware/
       Filters/
       Extensions/
+      Responses/
+      Errors/
 
     Application/
-      Services/
-      DTOs/
-      Validators/
-      Interfaces/
-      UseCases/
+      Members/
+        Commands/
+        Queries/
+        DTOs/
+        Validators/
+      Memberships/
+        Commands/
+        Queries/
+        DTOs/
+        Validators/
+      Attendance/
+        Commands/
+        Queries/
+        DTOs/
+        Validators/
+      Sessions/
+        Commands/
+        Queries/
+        DTOs/
+        Validators/
+      Dashboard/
+        Commands/
+        Queries/
+        DTOs/
+        Validators/
+      Common/
 
     Domain/
       Entities/
       Enums/
       ValueObjects/
-      BusinessRules/
+      Exceptions/
+      Common/
 
     Infrastructure/
       Persistence/
+        AppDbContext.cs
+        Configurations/
+        Migrations/
       Repositories/
       Identity/
-      Logging/
-      ExternalServices/
+      Services/
+      Configurations/
 
   tests/
     UnitTests/
@@ -211,12 +238,13 @@ backend/
 ## Layer Rules
 
 * `Api` receives HTTP requests and returns HTTP responses
-* `Application` contains use cases and service orchestration
+* `Application` contains use cases and service orchestration, organized by feature first
 * `Domain` contains core business concepts and rules
 * `Infrastructure` contains database, identity, and external integrations
 * Controllers should stay thin
 * Business logic belongs in services/domain rules
 * Infrastructure should not leak into frontend or API response shapes
+* Shared API response and error contracts should live in `Api/Responses` and `Api/Errors`
 
 ---
 
@@ -288,7 +316,8 @@ Rules:
 * Use pagination for list endpoints
 * Use filtering and sorting conventions consistently
 * Use UTC dates in API responses
-* Version API if breaking changes are expected
+* Keep routes under `/api` by default
+* Introduce explicit versioning later if the API needs breaking changes
 
 Example API areas:
 
