@@ -82,3 +82,36 @@ Useful local backend URLs:
 * `https://localhost:7133/api/health`
 
 The root URL redirects to the health endpoint in the current scaffold so local startup gives immediate feedback that the API is running.
+
+## Local PostgreSQL For Backend
+
+Recommended local database path:
+
+* use Docker PostgreSQL instead of installing PostgreSQL directly on the machine
+
+Start the local PostgreSQL container:
+
+```powershell
+.\backend\scripts\start-postgres.ps1
+```
+
+Stop the local PostgreSQL container:
+
+```powershell
+.\backend\scripts\stop-postgres.ps1
+```
+
+Default local database settings in development:
+
+* host: `localhost`
+* port: `5432`
+* database: `jiujitsu_academy`
+* username: `postgres`
+* password: `postgres`
+
+Run backend migrations after the container is up:
+
+```powershell
+dotnet tool restore --tool-manifest backend\.config\dotnet-tools.json
+dotnet tool run dotnet-ef database update --project backend\src\Infrastructure\JiuJitsuAcademyMembershipApp.Infrastructure.csproj --startup-project backend\src\Api\JiuJitsuAcademyMembershipApp.Api.csproj
+```
