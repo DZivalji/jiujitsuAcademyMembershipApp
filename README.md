@@ -13,8 +13,9 @@ The product is planned to support:
 Current repository status:
 
 * Phase 1 planning documents are in place
-* Phase 2 foundation work has started with repo conventions and planning
-* frontend and backend implementation scaffolding is still to be added
+* Phase 2 foundation work is in progress
+* backend foundation, database setup, and backend cross-cutting setup are in place
+* frontend Next.js foundation and route structure are now scaffolded for admin and check-in flows
 
 ---
 
@@ -68,6 +69,20 @@ Folder responsibilities:
 ## Development Notes
 
 Implementation conventions are documented in [docs/development-conventions.md](docs/development-conventions.md).
+
+Current frontend start command:
+
+```powershell
+& 'D:\programi\npm.cmd' run dev --prefix frontend
+```
+
+Useful local frontend URL:
+
+* `http://localhost:3000/login`
+
+Frontend environment example:
+
+* `frontend/.env.example`
 
 Current backend start command:
 

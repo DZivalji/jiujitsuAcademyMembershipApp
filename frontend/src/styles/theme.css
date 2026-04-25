@@ -1,0 +1,57 @@
+:root {
+  --background: #0f172a;
+  --foreground: #f9fafb;
+  --surface: #111827;
+  --card: #1f2937;
+  --primary: #2563eb;
+  --secondary: #14b8a6;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --muted: #9ca3af;
+  --border: rgba(148, 163, 184, 0.22);
+  --ring: rgba(37, 99, 235, 0.42);
+  --font-sans-stack: "Segoe UI Variable Text", "Trebuchet MS", "Helvetica Neue", sans-serif;
+  --font-mono-stack: "Consolas", "SFMono-Regular", "Liberation Mono", monospace;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.28), transparent 32%),
+    radial-gradient(circle at top right, rgba(20, 184, 166, 0.18), transparent 28%),
+    linear-gradient(160deg, #0f172a 0%, #111827 58%, #020617 100%);
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .page-shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: 1rem;
+  }
+
+  .panel-surface {
+    background: color-mix(in srgb, var(--card) 90%, transparent);
+    border: 1px solid var(--border);
+    box-shadow:
+      0 22px 55px rgba(2, 6, 23, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 640px) {
+  .page-shell {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-shell {
+    padding-inline: 2rem;
+  }
+}
