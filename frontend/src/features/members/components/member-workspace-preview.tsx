@@ -1,31 +1,40 @@
-import { PlaceholderState } from "@/components/common/placeholder-state";
+import { PageHeader } from "@/components/layout/page-header";
 import { MemberStatusChip } from "@/components/members/member-status-chip";
-import { Card } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "@/components/ui/table";
 
 export function MemberWorkspacePreview() {
   return (
     <div className="space-y-6">
-      <PlaceholderState
+      <PageHeader
         eyebrow="Members Workspace"
         title="Prepared for search, filtering, and profile management"
         description="This route gives us the screen shell, route placement, and reusable member-facing visual language before CRUD and API integration begin."
       />
-      <Card className="space-y-4">
-        <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/4 px-4 py-3">
-          <div>
-            <p className="text-sm font-semibold text-white">Ivan Horvat</p>
-            <p className="text-xs text-slate-400">Evening class preference · last check-in yesterday</p>
-          </div>
-          <MemberStatusChip status="Active" />
-        </div>
-        <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/4 px-4 py-3">
-          <div>
-            <p className="text-sm font-semibold text-white">Mia Carter</p>
-            <p className="text-xs text-slate-400">Renewal due this week</p>
-          </div>
-          <MemberStatusChip status="ExpiringSoon" />
-        </div>
-      </Card>
+      <Table>
+        <TableHead>
+          <tr>
+            <TableHeaderCell>Member</TableHeaderCell>
+            <TableHeaderCell>Status</TableHeaderCell>
+            <TableHeaderCell>Notes</TableHeaderCell>
+          </tr>
+        </TableHead>
+        <TableBody>
+          <TableRow>
+            <TableCell className="font-semibold text-white">Ivan Horvat</TableCell>
+            <TableCell>
+              <MemberStatusChip status="Active" />
+            </TableCell>
+            <TableCell>Evening class preference · last check-in yesterday</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell className="font-semibold text-white">Mia Carter</TableCell>
+            <TableCell>
+              <MemberStatusChip status="ExpiringSoon" />
+            </TableCell>
+            <TableCell>Renewal due this week</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
     </div>
   );
 }

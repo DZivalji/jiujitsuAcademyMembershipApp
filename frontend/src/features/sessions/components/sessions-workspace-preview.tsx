@@ -1,11 +1,11 @@
-import { PlaceholderState } from "@/components/common/placeholder-state";
+import { PageHeader } from "@/components/layout/page-header";
 import { SessionListItem } from "@/components/trainings/session-list-item";
 import { Card } from "@/components/ui/card";
 
 export function SessionsWorkspacePreview() {
   return (
     <div className="space-y-6">
-      <PlaceholderState
+      <PageHeader
         eyebrow="Sessions Workspace"
         title="Structured for scheduling, editing, and capacity tracking"
         description="This gives the team a clean route and presentation layer for training session workflows before API calls and state management are introduced."

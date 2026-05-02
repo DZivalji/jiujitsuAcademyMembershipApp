@@ -1,10 +1,10 @@
-import { PlaceholderState } from "@/components/common/placeholder-state";
+import { PageHeader } from "@/components/layout/page-header";
 import { Card } from "@/components/ui/card";
 
 export function MembershipWorkspacePreview() {
   return (
     <div className="space-y-6">
-      <PlaceholderState
+      <PageHeader
         eyebrow="Memberships Workspace"
         title="Ready for plan assignment, renewal, and status flows"
         description="The screen structure is in place so membership forms and tables can be added in later phases without revisiting navigation or page composition."
