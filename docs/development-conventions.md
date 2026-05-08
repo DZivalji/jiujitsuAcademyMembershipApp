@@ -115,6 +115,31 @@ Rules:
 
 ---
 
+## Docker Workflow Convention
+
+Use Docker Compose as the standard container-based local stack.
+
+Current expected root file:
+
+* `docker-compose.yml`
+
+Current expected service roles:
+
+* `database` for PostgreSQL
+* `backend` for the ASP.NET Core API
+* `frontend` for the Next.js app
+
+Rules:
+
+* keep browser-facing ports stable unless the project docs are updated too
+* keep the frontend configured against the host-accessible backend URL for browser requests
+* use container environment variables for non-secret local stack config
+* keep database startup repeatable with health checks or equivalent dependency handling
+* if backend startup depends on migrations, document whether they run automatically or manually
+* update `README.md` and relevant setup docs whenever the Compose workflow changes
+
+---
+
 ## DTO Naming Convention
 
 Backend API contracts must be explicit and predictable.
@@ -250,10 +275,10 @@ Recommended naming:
 
 Recommended structure:
 
-* `frontend/tests/components/`
-* `frontend/tests/e2e/`
-* `frontend/tests/fixtures/`
-* `frontend/tests/utils/`
+* `frontend/src/tests/components/`
+* `frontend/src/tests/e2e/`
+* `frontend/src/tests/fixtures/`
+* `frontend/src/tests/utils/`
 
 ### Root Testing Folder
 

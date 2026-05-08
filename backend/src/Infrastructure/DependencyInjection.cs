@@ -1,4 +1,6 @@
 using JiuJitsuAcademyMembershipApp.Application.Common;
+using JiuJitsuAcademyMembershipApp.Application.Auth.Services;
+using JiuJitsuAcademyMembershipApp.Infrastructure.Identity;
 using JiuJitsuAcademyMembershipApp.Infrastructure.Configurations;
 using JiuJitsuAcademyMembershipApp.Infrastructure.Persistence;
 using JiuJitsuAcademyMembershipApp.Infrastructure.Services;
@@ -23,6 +25,10 @@ public static class DependencyInjection
         services.AddSingleton(databaseSettings);
         services.AddSingleton<IAppClock>(_ =>
             new SystemAppClock(ResolveAcademyTimeZone(appSettings.AcademyTimeZone)));
+        services.AddScoped<IPasswordHasherService, PasswordHasherService>();
+        services.AddScoped<IJwtTokenService, JwtTokenService>();
+        services.AddScoped<IRefreshTokenService, RefreshTokenService>();
+        services.AddScoped<IAuthService, AuthService>();
 
         services.AddDbContext<AppDbContext>(options =>
             options.UseNpgsql(databaseSettings.ConnectionString));

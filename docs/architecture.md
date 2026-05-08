@@ -92,7 +92,6 @@ Recommended root structure:
   frontend/
     AGENTS.md
     src/
-    tests/
 
   backend/
     AGENTS.md
@@ -261,6 +260,9 @@ frontend/
       members/
       sessions/
       check-in/
+    tests/
+      e2e/
+      components/
 
     components/
       ui/
@@ -286,10 +288,6 @@ frontend/
       constants/
 
     types/
-
-  tests/
-    e2e/
-    components/
 ```
 
 ## Frontend Rules
@@ -344,6 +342,9 @@ Recommended MVP approach:
 * Role-based authorization
 * Protected backend endpoints
 * Protected frontend admin routes
+* Access token returned in JSON and sent as a bearer token
+* Refresh token stored only in an HttpOnly cookie and rotated on refresh
+* Frontend session recovery handled through `/api/auth/refresh` plus `/api/auth/me`, not by exposing refresh tokens to JavaScript
 
 Roles:
 
@@ -355,6 +356,12 @@ Optional future role:
 * Member
 
 Authorization should always be enforced on the backend, not only in the frontend UI.
+
+Session boundary rules:
+
+* Backend owns credential verification, token issuance, refresh rotation, and logout revocation
+* Frontend may cache the short-lived access token for API calls, but must never persist the refresh token in client-readable storage
+* Local development may temporarily disable the cookie `Secure` flag for `http://localhost`, but deployed environments must keep secure cookies enabled
 
 ---
 
@@ -401,25 +408,33 @@ Rules:
 
 Initial core entities:
 
-* UserAccount
-* Role
+* AdminUser
+* AdminRefreshToken
 * Member
 * MembershipPlan
 * Membership
 * TrainingSession
-* AttendanceRecord
+* Attendance
 
 Example relationships:
 
 ```txt
 Member 1..many Memberships
 Membership many..1 MembershipPlan
-TrainingSession 1..many AttendanceRecords
-Member 1..many AttendanceRecords
-UserAccount many..many Roles
+TrainingSession 1..many Attendances
+Member 1..many Attendances
+AdminUser 1..many AdminRefreshTokens
+AdminUser 1..many Attendance corrections
 ```
 
-The domain model should be refined in `business-rules.md` and future data model documentation.
+Starter schema baseline notes:
+
+* Member PINs are designed for hashed storage plus a separate lookup hash so PIN verification and uniqueness checks can stay secure.
+* Membership stores a plan name and price snapshot so history stays stable even when a plan changes later.
+* Attendance uses a voidable history model instead of destructive deletes and can record which admin corrected a record.
+* Member soft delete is represented with `DeletedAtUtc` so historical memberships and attendance can remain intact.
+
+The domain model should continue to be refined in `business-rules.md` and future data model documentation as feature behavior is added.
 
 ---
 
@@ -627,7 +642,8 @@ Recommended indexes:
 
 * member name/search fields
 * member status
-* membership end date
+* member normalized email/phone
+* membership member/status/end date
 * session date/time
 * attendance session/member pair
 

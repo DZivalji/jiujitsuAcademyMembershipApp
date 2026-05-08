@@ -13,9 +13,11 @@ The product is planned to support:
 Current repository status:
 
 * Phase 1 planning documents are in place
-* Phase 2 foundation work is in progress
-* backend foundation, database setup, and backend cross-cutting setup are in place
-* frontend Next.js foundation and route structure are now scaffolded for admin and check-in flows
+* Phase 2 technical foundation is in place
+* backend auth, starter schema, migrations, and cross-cutting API patterns are implemented
+* frontend auth flow, protected admin routing, and shared UI/API foundations are implemented
+* Docker Compose, CI baseline, and Playwright auth smoke scaffolding are documented for ongoing delivery
+* the repository is ready for Phase 3 member and membership feature work
 
 ---
 
@@ -46,12 +48,15 @@ Folder responsibilities:
 
 * [Project Plan](docs/plan.md)
 * [Phase 2 Plan](docs/phase-2-plan.md)
+* [Phase 3 Plan](docs/phase-3-plan.md)
 * [MVP Scope](docs/mvp-scope.md)
 * [Architecture](docs/architecture.md)
 * [Business Rules](docs/business-rules.md)
 * [API Spec](docs/api-spec.md)
 * [Testing Strategy](docs/testing.md)
 * [Development Conventions](docs/development-conventions.md)
+* [Environment Reference](docs/environment.md)
+* [Phase 3 Handoff](docs/phase-3-handoff.md)
 
 ---
 
@@ -69,6 +74,7 @@ Folder responsibilities:
 ## Development Notes
 
 Implementation conventions are documented in [docs/development-conventions.md](docs/development-conventions.md).
+Environment variables and runtime configuration are documented in [docs/environment.md](docs/environment.md).
 
 Current frontend start command:
 
@@ -97,6 +103,60 @@ Useful local backend URLs:
 * `https://localhost:7133/api/health`
 
 The root URL redirects to the health endpoint in the current scaffold so local startup gives immediate feedback that the API is running.
+
+## Docker Compose Local Stack
+
+The repository now includes a Docker-based local development stack for:
+
+* PostgreSQL
+* ASP.NET Core backend
+* Next.js frontend
+
+Start everything together:
+
+```powershell
+docker compose up --build
+```
+
+Useful URLs with the Compose stack:
+
+* `http://localhost:3000/login`
+* `http://localhost:5044/api/health`
+
+What the stack does:
+
+* waits for PostgreSQL before booting the backend
+* applies backend EF Core migrations automatically on backend startup
+* auto-seeds the development admin account in the backend container
+* starts the frontend in dev mode with the backend API exposed on `http://localhost:5044`
+
+Stop the stack:
+
+```powershell
+docker compose down
+```
+
+Stop the stack and remove the PostgreSQL volume:
+
+```powershell
+docker compose down --volumes
+```
+
+Common Docker notes:
+
+* Docker Desktop must be running before `docker compose up`
+* the frontend container runs `npm ci` on startup to keep container dependencies aligned with `package-lock.json`
+* source code is bind-mounted into the frontend and backend containers for local iteration
+* the PostgreSQL port remains exposed on `localhost:5432`, so existing backend scripts and Playwright prereq checks still work
+
+## CI Baseline
+
+GitHub Actions now includes two baseline workflows:
+
+* `Backend CI` for backend restore, build, unit tests, and integration tests
+* `Frontend CI` for frontend install, lint, typecheck, unit tests, production build, and Playwright auth smoke coverage
+
+Frontend CI also provisions PostgreSQL, applies backend migrations, and then runs the Playwright smoke suite against the real frontend and backend startup flow.
 
 ## Local PostgreSQL For Backend
 
@@ -130,3 +190,45 @@ Run backend migrations after the container is up:
 dotnet tool restore --tool-manifest backend\.config\dotnet-tools.json
 dotnet tool run dotnet-ef database update --project backend\src\Infrastructure\JiuJitsuAcademyMembershipApp.Infrastructure.csproj --startup-project backend\src\Api\JiuJitsuAcademyMembershipApp.Api.csproj
 ```
+
+## Local Auth Testing
+
+To test the admin login flow in the browser, run both apps together:
+
+```powershell
+dotnet run --project backend\src\Api\JiuJitsuAcademyMembershipApp.Api.csproj
+& 'D:\programi\npm.cmd' run dev --prefix frontend
+```
+
+Then open:
+
+* `http://localhost:3000/login`
+
+Development auth convenience behavior:
+
+* backend development CORS allows `http://localhost:3000`
+* backend development startup auto-seeds a local admin when missing
+
+Default local admin credentials:
+
+* email: `admin@example.com`
+* password: `Secret123!`
+
+## Local E2E Smoke Testing
+
+Playwright auth smoke coverage now lives under `frontend/src/tests/e2e`.
+
+Recommended local flow:
+
+```powershell
+.\backend\scripts\start-postgres.ps1
+dotnet tool restore --tool-manifest backend\.config\dotnet-tools.json
+dotnet tool run dotnet-ef database update --project backend\src\Infrastructure\JiuJitsuAcademyMembershipApp.Infrastructure.csproj --startup-project backend\src\Api\JiuJitsuAcademyMembershipApp.Api.csproj
+& 'D:\programi\npm.cmd' run test:e2e --prefix frontend
+```
+
+Notes:
+
+* the Playwright config starts the backend API and frontend app automatically unless `PLAYWRIGHT_SKIP_WEBSERVER=1`
+* the E2E prereq check expects PostgreSQL on `localhost:5432` unless `PLAYWRIGHT_DB_HOST` or `PLAYWRIGHT_DB_PORT` are overridden
+* local smoke tests assume the development auto-seeded admin account unless `E2E_ADMIN_EMAIL` and `E2E_ADMIN_PASSWORD` are overridden

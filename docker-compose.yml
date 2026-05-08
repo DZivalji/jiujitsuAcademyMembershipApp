@@ -1,0 +1,74 @@
+services:
+  database:
+    image: postgres:16
+    container_name: jiujitsu-academy-database
+    environment:
+      POSTGRES_DB: jiujitsu_academy
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d jiujitsu_academy"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  backend:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    container_name: jiujitsu-academy-backend
+    working_dir: /workspace
+    command: ["sh", "./backend/scripts/start-api-container.sh"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:8080
+      App__Name: Jiu Jitsu Academy Membership API
+      App__AcademyTimeZone: UTC
+      Database__ConnectionString: Host=database;Port=5432;Database=jiujitsu_academy;Username=postgres;Password=postgres
+      Jwt__Issuer: JiuJitsuAcademyMembershipApp
+      Jwt__Audience: JiuJitsuAcademyMembershipApp
+      Jwt__SigningKey: development-only-signing-key-replace-before-production
+      Jwt__AccessTokenLifetimeMinutes: "15"
+      Jwt__RefreshTokenLifetimeDays: "7"
+      Cors__AllowedOrigins__0: http://localhost:3000
+      DevelopmentAdmin__AutoSeed: "true"
+      DevelopmentAdmin__Email: admin@example.com
+      DevelopmentAdmin__Password: Secret123!
+      DevelopmentAdmin__FullName: Admin User
+    ports:
+      - "5044:8080"
+    volumes:
+      - ./:/workspace
+      - backend_nuget:/root/.nuget/packages
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend:
+    image: node:22-bookworm
+    container_name: jiujitsu-academy-frontend
+    working_dir: /workspace/frontend
+    command: ["sh", "./scripts/start-frontend-container.sh"]
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:5044/api
+      NEXT_TELEMETRY_DISABLED: "1"
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/workspace/frontend
+      - frontend_node_modules:/workspace/frontend/node_modules
+      - frontend_npm_cache:/root/.npm
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  backend_nuget:
+  frontend_node_modules:
+  frontend_npm_cache:

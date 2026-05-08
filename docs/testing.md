@@ -190,6 +190,12 @@ Minimum automated checks:
 6. frontend unit/component tests
 7. Playwright smoke tests or critical E2E flows
 
+Current Phase 2 baseline:
+
+* `Backend CI` runs backend restore, build, unit tests, and integration tests
+* `Frontend CI` runs frontend install, lint, typecheck, unit tests, production build, and Playwright auth smoke coverage
+* frontend CI provisions PostgreSQL and applies backend EF Core migrations before the Playwright smoke flow
+
 ---
 
 ## Done Criteria

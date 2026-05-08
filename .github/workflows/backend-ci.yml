@@ -1,0 +1,38 @@
+name: Backend CI
+
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+
+jobs:
+  backend-checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore backend solution
+        run: dotnet restore backend/JiuJitsuAcademyMembershipApp.Backend.sln
+
+      - name: Build backend solution
+        run: dotnet build backend/JiuJitsuAcademyMembershipApp.Backend.sln --configuration Release --no-restore
+
+      - name: Run backend unit tests
+        run: dotnet test backend/tests/UnitTests/JiuJitsuAcademyMembershipApp.UnitTests.csproj --configuration Release --no-build
+
+      - name: Run backend integration tests
+        run: dotnet test backend/tests/IntegrationTests/JiuJitsuAcademyMembershipApp.IntegrationTests.csproj --configuration Release --no-build

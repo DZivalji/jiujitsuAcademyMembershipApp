@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace JiuJitsuAcademyMembershipApp.Api.Controllers;
 
+[Route("api/health")]
 public class HealthController(
     IHostEnvironment hostEnvironment,
     HealthCheckService healthCheckService,

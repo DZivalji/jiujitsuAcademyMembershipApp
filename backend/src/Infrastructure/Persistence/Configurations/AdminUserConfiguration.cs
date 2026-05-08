@@ -16,6 +16,10 @@ public class AdminUserConfiguration : IEntityTypeConfiguration<AdminUser>
             .HasMaxLength(256)
             .IsRequired();
 
+        builder.Property(adminUser => adminUser.NormalizedEmail)
+            .HasMaxLength(256)
+            .IsRequired();
+
         builder.Property(adminUser => adminUser.PasswordHash)
             .HasMaxLength(512)
             .IsRequired();
@@ -35,5 +39,13 @@ public class AdminUserConfiguration : IEntityTypeConfiguration<AdminUser>
 
         builder.HasIndex(adminUser => adminUser.Email)
             .IsUnique();
+
+        builder.HasIndex(adminUser => adminUser.NormalizedEmail)
+            .IsUnique();
+
+        builder.HasMany(adminUser => adminUser.RefreshTokens)
+            .WithOne(refreshToken => refreshToken.AdminUser)
+            .HasForeignKey(refreshToken => refreshToken.AdminUserId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

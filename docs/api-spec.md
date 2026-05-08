@@ -34,6 +34,12 @@ The API is the contract between frontend and backend.
 /api
 ```
 
+Endpoint notation note:
+
+* Endpoint sections below are written relative to the `/api` base URL
+* Example: `POST /auth/login` resolves to the runtime path `POST /api/auth/login`
+* The refresh cookie `Path` uses the full runtime prefix, so it is `/api/auth`
+
 ## Content Type
 
 ```txt
@@ -61,6 +67,10 @@ Recommended MVP:
 * Access token lifetime: 15 minutes
 * Refresh token lifetime: 7 days
 * Role-based authorization on protected routes
+* Access token returned in JSON and sent in the `Authorization` header as a bearer token
+* Refresh token stored only in a secure HttpOnly cookie named `jj_refresh_token`
+* Frontend must never store the refresh token in local storage, session storage, or any JS-readable cookie
+* Frontend session bootstrap should recover access through `POST /api/auth/refresh`, then load the admin user through `GET /api/auth/me`
 
 Protected endpoints require authenticated user.
 Clients should send the JWT bearer token in the `Authorization` header.
@@ -161,17 +171,26 @@ Authenticate admin user.
 ```json
 {
   "data": {
-    "token": "jwt-token",
+    "accessToken": "jwt-token",
     "tokenType": "Bearer",
     "expiresIn": 900,
+    "expiresAtUtc": "2026-04-25T09:45:00Z",
     "user": {
       "id": "u1",
-      "name": "Admin User",
+      "email": "admin@example.com",
+      "fullName": "Admin User",
       "role": "Admin"
     }
   }
 }
 ```
+
+MVP behavior:
+
+* Response body contains the access token payload
+* Response also sets the `jj_refresh_token` HttpOnly cookie
+* Email lookup is case-insensitive
+* Invalid credentials must return the same safe error regardless of whether the email exists
 
 ### Errors
 
@@ -189,17 +208,28 @@ MVP note:
 * Refresh token is read from the secure HttpOnly cookie
 * Refresh token rotation happens on successful refresh
 
+### Request
+
+No request body.
+
 ### Response
 
 ```json
 {
   "data": {
-    "token": "new-jwt-token",
+    "accessToken": "new-jwt-token",
     "tokenType": "Bearer",
-    "expiresIn": 900
+    "expiresIn": 900,
+    "expiresAtUtc": "2026-04-25T10:00:00Z"
   }
 }
 ```
+
+Rules:
+
+* Successful refresh rotates the refresh token and resets the `jj_refresh_token` cookie
+* Missing, expired, revoked, or invalid refresh tokens return `401`
+* Refresh failure responses must not reveal which token condition failed
 
 ---
 
@@ -212,11 +242,81 @@ MVP note:
 * Client removes the stored access token on logout
 * Server revokes the stored refresh token on logout
 
+### Request
+
+No request body.
+
+### Response
+
+```json
+{
+  "data": {
+    "loggedOut": true
+  }
+}
+```
+
+Rules:
+
+* Logout clears the `jj_refresh_token` cookie even if the cookie is already missing or invalid
+* Frontend should always clear local auth state after a logout attempt completes
+
 ---
 
 ## GET /auth/me
 
 Return current authenticated user.
+
+### Response
+
+```json
+{
+  "data": {
+    "id": "u1",
+    "email": "admin@example.com",
+    "fullName": "Admin User",
+    "role": "Admin"
+  }
+}
+```
+
+Rules:
+
+* Requires a valid bearer access token
+* Returns `401` when the access token is missing, expired, or invalid
+
+## Auth Cookie Contract
+
+Refresh cookie for MVP:
+
+* Name: `jj_refresh_token`
+* Purpose: carries the opaque refresh token, never exposed to frontend JavaScript
+* `HttpOnly`: `true`
+* `SameSite`: `Strict`
+* `Path`: `/api/auth`
+* `Secure`: `true` outside local development, `false` only for local `http://localhost` development
+* Domain: not explicitly set in MVP so the cookie stays host-only
+* Lifetime: 7 days, aligned with refresh token expiry
+
+Cookie lifecycle:
+
+* Set on successful `POST /api/auth/login`
+* Rotated on successful `POST /api/auth/refresh`
+* Cleared on `POST /api/auth/logout`
+
+## Frontend Session Expectations
+
+* Frontend may keep the access token in memory for authenticated API calls
+* Frontend should not persist the refresh token anywhere client-readable
+* On app reload without a valid in-memory access token, frontend should call `POST /api/auth/refresh`
+* After refresh succeeds, frontend should call `GET /api/auth/me` to hydrate the current admin session
+* If refresh fails, frontend should clear auth state and redirect to `/login`
+
+## Local Development Notes
+
+* Frontend requests that rely on the refresh cookie must use `credentials: include`
+* Backend CORS must allow credentials from the configured frontend origin
+* The non-secure refresh cookie exception is for local development only and must not carry into deployed environments
 
 ---
 

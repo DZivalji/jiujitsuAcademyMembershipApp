@@ -330,6 +330,10 @@ Testing areas:
 * end-to-end tests for critical workflows
 * regression tests for bugs
 
+Implementation note:
+
+* formal frontend test setup is introduced in Phase 2 Step 9, but coverage should begin as soon as real auth and data-driven screens appear in Step 7 and later phases
+
 Critical workflows to prioritize later:
 
 * admin login
@@ -433,6 +437,13 @@ Expected outputs:
 * database connectivity and migration setup
 * initial auth scaffolding
 * linting, formatting, and test tooling
+* shared frontend API, form, and error-handling foundations
+
+Frontend sequencing note:
+
+* keep frontend auth/session handling lightweight during shared plumbing work
+* finalize frontend session behavior when backend auth becomes real in Phase 2 Step 7
+* introduce the standard frontend server-state/query pattern when authenticated or data-driven screens become real in Step 7 or at the start of Phase 3
 
 ---
 
@@ -449,6 +460,10 @@ Expected outputs:
 * member CRUD flows
 * membership state management
 * member profile foundation
+
+Frontend implementation note:
+
+* if a shared query/server-state library was not finalized during Phase 2 Step 7, Phase 3 should begin by standardizing it before member and membership screens expand
 
 ---
 

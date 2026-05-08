@@ -271,12 +271,15 @@ Tasks:
 * create baseline reusable components for layout, buttons, inputs, tables, dialogs, alerts, and empty states
 * add loading, error, and not-found route handling patterns
 * define how frontend maps backend error codes to user-facing messages
+* keep frontend auth/session storage lightweight here and defer final secure session behavior to Step 7
+* defer introducing a server-state/query library until the first authenticated or data-driven screens in Step 7 frontend scope or Phase 3
 
 Outputs:
 
 * frontend plumbing for API calls and auth state
 * reusable UI primitives and patterns
 * shared validation and error mapping approach
+* a frontend structure that can accept a standardized query/state layer without screen-level rewrites
 
 Dependencies:
 
@@ -296,22 +299,29 @@ Acceptance criteria:
 Goal:
 Deliver the minimum auth plumbing required for protected MVP admin access.
 
+Detailed breakdown:
+
+* see `docs/phase-2-step-7-auth-plan.md`
+
 Tasks:
 
 * implement backend admin login endpoint
 * implement password hashing and secure credential verification
 * implement JWT access token issuing
 * implement refresh token creation, rotation, storage, and revocation baseline
-* add protected `/auth/me`, refresh, and logout flows
+* add protected `/api/auth/me`, `/api/auth/refresh`, and `/api/auth/logout` flows
 * add backend authorization policies for admin-only MVP access
 * create frontend login page and auth session handling
 * add protected admin route behavior in frontend
+* replace any temporary frontend session approach with one aligned to the backend access-token and refresh-cookie model
+* introduce the standard frontend server-state/query pattern here if authenticated screens or `/api/auth/me`-driven state require it; otherwise make it the first task in Phase 3 frontend work
 
 Outputs:
 
 * working admin authentication foundation
 * protected backend and frontend admin entry points
 * reusable auth plumbing for later feature phases
+* frontend session handling aligned with the actual backend auth contract
 
 Dependencies:
 
@@ -371,6 +381,7 @@ Tasks:
 * configure Playwright baseline with at least smoke-level scaffolding
 * add initial tests for auth and shared critical plumbing
 * document test commands and expectations
+* treat Step 9 as the formal frontend test baseline, but begin adding auth and critical screen coverage as soon as Step 7 introduces real interactive flows
 
 Outputs:
 
@@ -583,6 +594,7 @@ Implementation-time choices that may still need explicit confirmation:
 * package manager choice for frontend
 * test database approach in CI
 * whether Phase 2 should seed a default admin account locally
+* whether the frontend query/state layer is finalized in Step 7 or deferred to the first Phase 3 data-driven screens
 
 These should be documented as soon as they are decided during implementation.
 

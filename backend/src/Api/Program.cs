@@ -14,18 +14,26 @@ builder.Logging.Configure(options =>
 });
 
 builder.Services
-    .AddApiLayer()
+    .AddApiLayer(builder.Configuration)
+    .AddApiAuthentication(builder.Configuration)
     .AddApplication()
     .AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
 app.UseHttpsRedirection();
+if (app.Environment.IsDevelopment())
+{
+    app.UseCors(JiuJitsuAcademyMembershipApp.Api.Extensions.ServiceCollectionExtensions.FrontendClientCorsPolicy);
+}
 app.UseHttpLogging();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapGet("/", () => Results.Redirect("/api/health"));
 app.MapControllers();
+
+await app.SeedDevelopmentAdminAsync();
 
 app.Run();
 
